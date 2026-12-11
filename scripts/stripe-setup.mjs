@@ -1,5 +1,5 @@
 // Legt Produkt, Paketpreise, Einrichtungsgebühren und Webhook in Stripe an.
-// Aufruf: STRIPE_SECRET_KEY=sk_test_... node scripts/stripe-setup.mjs --url=https://getfidara.com
+// Aufruf: STRIPE_SECRET_KEY=sk_test_... node scripts/stripe-setup.mjs --url=https://fidara.at
 // Preise stehen in lib/pricing.ts und werden hier gleich übernommen.
 import Stripe from "stripe";
 
