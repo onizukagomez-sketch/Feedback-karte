@@ -48,7 +48,7 @@ supabase/tests       Sicherheitstests der Datenbank
    Unter *Authentication → Emails* in den Vorlagen den Link auf `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=<typ>&next=<ziel>` umstellen (Registrierung: `type=email&next=/onboarding`, Passwort: `type=recovery&next=/passwort-neu`, Einladung: `type=invite&next=/passwort-neu`). Mindestlänge Passwort: 10. Eigenen SMTP-Versand (EU-Anbieter) einrichten.
    AVV (DPA) mit Supabase abschließen.
 2. **Stripe**: Konto verifizieren, SEPA-Lastschrift und Karte aktivieren, Kundenportal aktivieren. Dann
-   `STRIPE_SECRET_KEY=sk_test_... node scripts/stripe-setup.mjs --seat=<€/MA/Monat> --setup=<€ einmalig> --url=https://<domain>` ausführen und die ausgegebenen Werte übernehmen.
+   `STRIPE_SECRET_KEY=sk_test_... node scripts/stripe-setup.mjs --url=https://<domain>` ausführen und die ausgegebenen Werte übernehmen. Preise stehen in `lib/pricing.ts` (Pakete bis 1/4/10/15 Mitarbeiter: 79/279/629/769 €, jeder weitere 45 €; Einrichtung 199 € bis 10, 399 € darüber).
 3. **Hosting** in der EU: Vercel mit Region Frankfurt (`vercel.json`) oder eigener Server (`output: standalone`, z. B. Hetzner). Umgebungsvariablen aus `.env.example` eintragen.
 4. Pilotkunden ohne Abo freischalten: in Supabase `update organizations set is_pilot = true where name = '...'`.
 
@@ -67,5 +67,4 @@ Neue Branche: eine Zeile in `supabase/migrations/..._industry_templates.sql` nac
 ## Vor dem Start offen
 
 - Impressum, AGB, AVV und Datenschutz mit echten Daten füllen und anwaltlich prüfen lassen (Platzhalter sind markiert).
-- Preise festlegen.
 - Domain festlegen (steht dauerhaft auf den NFC-Karten).
