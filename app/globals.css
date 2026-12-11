@@ -252,3 +252,16 @@ details.opt summary small { display: block; font-weight: 400; color: var(--mute)
 .grid2 > .pan + .pan { margin-top: 0; }
 .inline > form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .plan select.inp { width: auto; min-width: 180px; }
+/* Karte: Kundenlogo vorne, unser Zeichen klein in der Ecke */
+.face.front .flogo { height: 38px; display: flex; align-items: center; }
+.face.front .flogo img { position: static; height: 38px; max-width: 65%; width: auto; object-fit: contain; }
+.face.front .flogo span { font: 600 19px var(--serif); color: #ece8df; }
+.face.front .fwho { position: absolute; left: 18px; bottom: 16px; }
+.face .fmark { position: absolute; right: 12px; bottom: 9px; display: flex; align-items: center; gap: 4px; font-size: 9px; letter-spacing: 0.04em; color: #8d8a83; }
+.face .fmark svg { width: 13px; height: 10px; }
+.rv .head img { height: 40px; }
+.powered { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11px; color: var(--mute); margin-top: 28px; opacity: 0.8; }
+.powered svg { width: 15px; height: 11px; }
+/* Kopf des Formulars dunkel wie die Karte, damit helle Logos gut sichtbar sind */
+.rv { padding-top: 0; }
+.rv .head { background: #16181d; color: #ece8df; margin: 0 -20px 16px; padding: 14px 20px; border-bottom: 2px solid var(--brand); }

@@ -1,4 +1,5 @@
 import { LegalPage } from "@/components/LegalPage";
+import { PRODUCT_NAME } from "@/lib/brand";
 
 export const metadata = { title: "Datenschutz" };
 
@@ -16,7 +17,7 @@ export default function Datenschutz() {
       </p>
       <p>
         Bitte schreiben Sie keine Namen oder Kontaktdaten in den Kommentar. Verantwortlich für die Auswertung ist das
-        Unternehmen, dessen Mitarbeiter Sie bewerten. Die Feedback-Karte verarbeitet die Daten in dessen Auftrag
+        Unternehmen, dessen Mitarbeiter Sie bewerten. {PRODUCT_NAME} verarbeitet die Daten in dessen Auftrag
         (Art. 28 DSGVO). Die Daten liegen in einem Rechenzentrum in Frankfurt am Main.
       </p>
 

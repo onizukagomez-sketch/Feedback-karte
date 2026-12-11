@@ -4,6 +4,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { issueFormToken } from "@/lib/formtoken";
 import { logoUrl } from "@/lib/context";
 import { ReviewForm } from "./ReviewForm";
+import { BrandMark } from "@/components/icons";
+import { PRODUCT_NAME } from "@/lib/brand";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Ihre Bewertung", robots: { index: false, follow: false } };
@@ -48,6 +50,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ token: 
           <p className="muted">Vielen Dank für Ihr Interesse. Bewertungen sind über diese Karte im Moment nicht möglich.</p>
         </div>
       )}
+      <p className="powered"><BrandMark />{PRODUCT_NAME}</p>
     </main>
   );
 }

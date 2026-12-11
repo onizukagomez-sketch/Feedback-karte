@@ -2,10 +2,11 @@ import "server-only";
 import Stripe from "stripe";
 import { serverEnv } from "@/lib/env";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { PRODUCT_NAME } from "@/lib/brand";
 
 let client: Stripe | null = null;
 export function stripe() {
-  client ??= new Stripe(serverEnv.stripeSecret(), { appInfo: { name: "Feedback-Karte" } });
+  client ??= new Stripe(serverEnv.stripeSecret(), { appInfo: { name: PRODUCT_NAME } });
   return client;
 }
 
