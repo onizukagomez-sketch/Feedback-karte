@@ -1,7 +1,7 @@
 -- Logos der Firmen. Öffentlich lesbar (erscheinen auf der Bewertungsseite),
 -- schreiben nur Inhaber in den Ordner der eigenen Firma: logos/<org_id>/...
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('logos', 'logos', true, 524288, array['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'])
+values ('logos', 'logos', true, 524288, array['image/png', 'image/jpeg', 'image/webp'])
 on conflict (id) do nothing;
 
 create policy logos_insert on storage.objects for insert to authenticated

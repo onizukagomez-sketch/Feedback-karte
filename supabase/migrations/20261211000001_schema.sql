@@ -345,6 +345,32 @@ begin
     from base b;
 end $$;
 
+-- Firma gesamt im Zeitraum
+create or replace function public.stats_total(
+  p_org uuid, p_from date, p_to date, p_occasion text default null
+) returns table (n int, overall numeric, categories jsonb)
+language plpgsql stable security definer set search_path = '' as $$
+#variable_conflict use_column
+begin
+  if not public.is_org_member(p_org) then raise exception 'forbidden'; end if;
+  return query
+  with r as (
+    select * from public.reviews x
+     where x.org_id = p_org and x.visible_after <= now() and x.review_month between p_from and p_to
+       and (p_occasion is null or x.occasion = p_occasion)
+  ), cat as (
+    select j.key, avg((j.value::text)::numeric) as v from r, jsonb_each(r.ratings) j group by j.key
+  ), base as (
+    select count(*)::int as n, avg(r.overall) as overall from r
+  )
+  select b.n,
+         case when b.n >= public.min_reviews() then round(b.overall, 2) end,
+         case when b.n >= public.min_reviews()
+              then coalesce((select jsonb_object_agg(cat.key, round(cat.v, 2)) from cat), '{}'::jsonb)
+              else '{}'::jsonb end
+    from base b;
+end $$;
+
 -- Pro Standort (über Standort zum Zeitpunkt der Bewertung)
 create or replace function public.stats_by_location(
   p_org uuid, p_from date, p_to date
@@ -473,6 +499,7 @@ grant execute on function public.card_public_info(text) to service_role;
 grant execute on function public.submit_review(text, int, jsonb, text, text) to service_role;
 grant execute on function public.min_reviews() to authenticated;
 grant execute on function public.stats_by_employee(uuid, date, date, text) to authenticated;
+grant execute on function public.stats_total(uuid, date, date, text) to authenticated;
 grant execute on function public.stats_by_location(uuid, date, date) to authenticated;
 grant execute on function public.stats_by_month(uuid, date, date, uuid) to authenticated;
 grant execute on function public.comments(uuid, date, date, uuid, int, int) to authenticated;

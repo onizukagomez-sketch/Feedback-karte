@@ -116,6 +116,7 @@ select test.ok((select n = 8 and overall is not null and categories ? 'Freundlic
                 from public.stats_by_employee((select v from test.ids where k = 'orgA'), '2000-01-01', '2100-01-01')), 'Ab 5 Bewertungen Werte sichtbar');
 select test.ok((select count(*) = 1 from public.comments((select v from test.ids where k = 'orgA'), '2000-01-01', '2100-01-01')), 'Kommentar sichtbar');
 select test.ok((select count(*) = 1 and min(n) = 8 from public.stats_by_location((select v from test.ids where k = 'orgA'), '2000-01-01', '2100-01-01')), 'Standort-Auswertung');
+select test.ok((select n = 8 and overall is not null from public.stats_total((select v from test.ids where k = 'orgA'), '2000-01-01', '2100-01-01')), 'Firma gesamt');
 select test.ok((select count(*) = 1 from public.stats_by_month((select v from test.ids where k = 'orgA'), '2000-01-01', '2100-01-01')), 'Monatsverlauf');
 select test.ok((select firms = 0 and categories is null from public.industry_benchmark('immobilien')), 'Kein Branchenschnitt unter 10 Firmen');
 reset role;
