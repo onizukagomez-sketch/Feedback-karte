@@ -22,7 +22,7 @@ export async function proxy(request: NextRequest) {
 
   const { data } = await supabase.auth.getClaims();
   const path = request.nextUrl.pathname;
-  const isProtected = path.startsWith("/dashboard") || path.startsWith("/onboarding");
+  const isProtected = path.startsWith("/dashboard") || path.startsWith("/onboarding") || path.startsWith("/admin");
   if (isProtected && !data?.claims) {
     const login = request.nextUrl.clone();
     login.pathname = "/login";
@@ -34,5 +34,5 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Nicht für Bewertungsseite, API, statische Dateien
-  matcher: ["/dashboard/:path*", "/onboarding/:path*", "/login", "/registrieren"],
+  matcher: ["/dashboard/:path*", "/onboarding/:path*", "/admin/:path*", "/admin", "/login", "/registrieren"],
 };

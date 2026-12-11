@@ -50,7 +50,7 @@ supabase/tests       Sicherheitstests der Datenbank
 2. **Stripe**: Konto verifizieren, SEPA-Lastschrift und Karte aktivieren, Kundenportal aktivieren. Dann
    `STRIPE_SECRET_KEY=sk_test_... node scripts/stripe-setup.mjs --url=https://<domain>` ausführen und die ausgegebenen Werte übernehmen. Preise stehen in `lib/pricing.ts` (Pakete bis 1/4/10/15 Mitarbeiter: 79/279/629/769 €, jeder weitere 45 €; Einrichtung 199 € bis 10, 399 € darüber).
 3. **Hosting** in der EU: Vercel mit Region Frankfurt (`vercel.json`) oder eigener Server (`output: standalone`, z. B. Hetzner). Umgebungsvariablen aus `.env.example` eintragen.
-4. Pilotkunden ohne Abo freischalten: in Supabase `update organizations set is_pilot = true where name = '...'`.
+4. **Pilotkunden** (kostenlos, ohne Abo): eigene E-Mail in `PLATFORM_ADMIN_EMAILS` eintragen, mit diesem Konto anmelden und unter `/admin` Firma anlegen und Geschäftsführung einladen, oder eine bestehende Firma zum Pilot machen. Andere Nutzer sehen dort nur „nicht gefunden“.
 
 ## Entwicklung
 
