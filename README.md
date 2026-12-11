@@ -67,4 +67,4 @@ Neue Branche: eine Zeile in `supabase/migrations/..._industry_templates.sql` nac
 ## Vor dem Start offen
 
 - Impressum, AGB, AVV und Datenschutz mit echten Daten füllen und anwaltlich prüfen lassen (Platzhalter sind markiert).
-- Domain fidara.at kaufen (steht dauerhaft auf den NFC-Karten, Links: https://fidara.at/b/<karte>).
+- Domain fidara.at (gekauft bei GoDaddy) beim Hosting verbinden. Kartenlinks: https://fidara.at/b/<karte>.
