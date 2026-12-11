@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getManager } from "@/lib/context";
 import { publicEnv } from "@/lib/env";
 import { SetupNotice } from "@/components/SetupNotice";
+import { monthlyPrice } from "@/lib/pricing";
 import type { Card, Employee, Location } from "@/lib/types";
 import {
   addCard, addEmployee, addLocation, deleteEmployee, deleteLocation, setCardActive, setEmployeeActive, updateEmployee,
@@ -33,7 +34,7 @@ export default async function Team() {
     <>
       <SetupNotice org={org} employees={active} />
       <h1>Team und Karten</h1>
-      <p className="lead">{active} aktive Mitarbeiter. Abgerechnet wird pro aktivem Mitarbeiter, Änderungen werden anteilig verrechnet.</p>
+      <p className="lead">{active} aktive Mitarbeiter, Paket {monthlyPrice(active)} € pro Monat (zzgl. USt.). Änderungen werden anteilig verrechnet.</p>
 
       <div className="layout2" style={{ marginTop: 24 }}>
         <section>

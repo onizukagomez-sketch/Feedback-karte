@@ -7,6 +7,7 @@ import { getManager } from "@/lib/context";
 import { publicEnv, serverEnv } from "@/lib/env";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { stripe, stripeConfigured } from "@/lib/stripe";
+import { SETUP_LARGE_FROM } from "@/lib/pricing";
 
 export type State = { error?: string; ok?: string } | undefined;
 
@@ -102,14 +103,15 @@ export async function startCheckout() {
     await admin.from("organizations").update({ stripe_customer_id: customer }).eq("id", org.id);
   }
   const { count } = await supabase.from("employees").select("id", { count: "exact", head: true }).eq("active", true);
-  const setup = serverEnv.stripePriceSetup();
+  const seats = Math.max(1, count ?? 1);
+  const setup = seats >= SETUP_LARGE_FROM ? serverEnv.stripePriceSetupLarge() : serverEnv.stripePriceSetup();
   const session = await stripe().checkout.sessions.create({
     mode: "subscription",
     customer,
     client_reference_id: org.id,
     locale: "de",
     line_items: [
-      { price: serverEnv.stripePriceSeat(), quantity: Math.max(1, count ?? 1) },
+      { price: serverEnv.stripePriceSeat(), quantity: seats },
       ...(setup ? [{ price: setup, quantity: 1 }] : []),
     ],
     subscription_data: { metadata: { org_id: org.id } },

@@ -2,6 +2,7 @@ import { getManager, logoUrl } from "@/lib/context";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { stripeConfigured } from "@/lib/stripe";
 import { ActionForm } from "@/components/ActionForm";
+import { EXTRA_SEAT, monthlyPrice, PACKAGES, SETUP_LARGE, SETUP_SMALL, setupPrice } from "@/lib/pricing";
 import {
   confirmConsent, inviteManager, openPortal, removeLogo, removeManager, saveOrganization, startCheckout, uploadLogo,
 } from "./actions";
@@ -19,10 +20,12 @@ const STATUS: Record<string, string> = {
 export default async function Settings({ searchParams }: { searchParams: Promise<{ abo?: string }> }) {
   const sp = await searchParams;
   const { supabase, org, isOwner, user } = await getManager();
-  const [{ data: industries }, { data: members }] = await Promise.all([
+  const [{ data: industries }, { data: members }, { count: seats }] = await Promise.all([
     supabase.from("industry_templates").select("key, name").order("sort"),
     supabase.from("memberships").select("user_id, role"),
+    supabase.from("employees").select("id", { count: "exact", head: true }).eq("active", true),
   ]);
+  const n = Math.max(1, seats ?? 1);
   const admin = isOwner ? createAdminClient() : null;
   const people = await Promise.all(
     (members ?? []).map(async (m) => ({
@@ -98,7 +101,12 @@ export default async function Settings({ searchParams }: { searchParams: Promise
         {sp.abo === "ok" && <p className="msg ok">Danke! Die Zahlung wird bestätigt, das kann einige Sekunden dauern.</p>}
         <p>Status: <span className={`st ${["active", "trialing"].includes(org.subscription_status) || org.is_pilot ? "ok" : "todo"}`}>{org.is_pilot ? "Pilotkunde" : STATUS[org.subscription_status] ?? org.subscription_status}</span>
           {org.current_period_end && hasSub && <span className="small"> · nächste Abrechnung {new Date(org.current_period_end).toLocaleDateString("de-AT")}</span>}</p>
-        <p className="small">Abrechnung pro aktivem Mitarbeiter und Monat, plus einmalige Einrichtung. Zahlung per SEPA-Lastschrift oder Karte über Stripe. Wir speichern keine Bank- oder Kartendaten.</p>
+        <p>Ihr Paket bei {n} aktiven Mitarbeitern: <b>{monthlyPrice(n)} € pro Monat</b>{!hasSub && <>, einmalige Einrichtung {setupPrice(n)} €</>} (zzgl. USt.).</p>
+        <p className="small">
+          Pakete: {PACKAGES.map((p) => `bis ${p.upTo} Mitarbeiter ${p.price} €`).join(" · ")} · jeder weitere {EXTRA_SEAT} €.
+          Einrichtung {SETUP_SMALL} € bis 10 Mitarbeiter, {SETUP_LARGE} € darüber. Ändert sich die Teamgröße, wird anteilig verrechnet.
+          Zahlung per SEPA-Lastschrift oder Karte über Stripe. Wir speichern keine Bank- oder Kartendaten.
+        </p>
         {!stripeConfigured() ? <p className="small">Die Zahlung ist noch nicht eingerichtet.</p> : isOwner && (
           hasSub
             ? <form action={openPortal}><button className="btn sm">Rechnungen, Zahlungsart und Kündigung</button></form>

@@ -17,4 +17,5 @@ export const serverEnv = {
   stripeWebhookSecret: () => need("STRIPE_WEBHOOK_SECRET", process.env.STRIPE_WEBHOOK_SECRET),
   stripePriceSeat: () => need("STRIPE_PRICE_SEAT", process.env.STRIPE_PRICE_SEAT),
   stripePriceSetup: () => process.env.STRIPE_PRICE_SETUP || "",
+  stripePriceSetupLarge: () => process.env.STRIPE_PRICE_SETUP_LARGE || process.env.STRIPE_PRICE_SETUP || "",
 };
