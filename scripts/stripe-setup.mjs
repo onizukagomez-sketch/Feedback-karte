@@ -1,5 +1,5 @@
 // Legt Produkt, Paketpreise, Einrichtungsgebühren und Webhook in Stripe an.
-// Aufruf: STRIPE_SECRET_KEY=sk_test_... node scripts/stripe-setup.mjs --url=https://www.ihre-domain.at
+// Aufruf: STRIPE_SECRET_KEY=sk_test_... node scripts/stripe-setup.mjs --url=https://fidara.at
 // Preise stehen in lib/pricing.ts und werden hier gleich übernommen.
 import Stripe from "stripe";
 
@@ -18,12 +18,12 @@ let prev = 0;
 const tiers = PACKAGES.map((p) => { const t = { up_to: p.upTo, flat_amount: (p.price - prev) * 100, unit_amount: 0 }; prev = p.price; return t; });
 tiers.push({ up_to: "inf", unit_amount: EXTRA_SEAT * 100 });
 
-const product = await stripe.products.create({ name: "Feedback-Karte", description: "Anonymes Kundenfeedback per NFC-Karte. Paket nach Anzahl Mitarbeiter." });
+const product = await stripe.products.create({ name: "Fidara", description: "Anonymes Kundenfeedback per NFC-Karte. Paket nach Anzahl Mitarbeiter." });
 const seat = await stripe.prices.create({
   product: product.id, currency: "eur", recurring: { interval: "month", usage_type: "licensed" },
   billing_scheme: "tiered", tiers_mode: "graduated", tiers, tax_behavior: "exclusive", nickname: "Monatspaket nach Mitarbeitern",
 });
-const setupProduct = await stripe.products.create({ name: "Feedback-Karte Einrichtung", description: "Einmalige Einrichtung" });
+const setupProduct = await stripe.products.create({ name: "Fidara Einrichtung", description: "Einmalige Einrichtung" });
 const small = await stripe.prices.create({ product: setupProduct.id, currency: "eur", unit_amount: SETUP_SMALL * 100, tax_behavior: "exclusive", nickname: "Einrichtung bis 10 Mitarbeiter" });
 const large = await stripe.prices.create({ product: setupProduct.id, currency: "eur", unit_amount: SETUP_LARGE * 100, tax_behavior: "exclusive", nickname: "Einrichtung ab 11 Mitarbeitern" });
 const hook = await stripe.webhookEndpoints.create({

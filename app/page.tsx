@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/icons";
 import { SiteFooter } from "@/components/SiteFooter";
+import { PRODUCT_NAME } from "@/lib/brand";
 
 export default function Home() {
   return (
     <>
       <header className="top">
         <div className="wrap">
-          <Link className="brand" href="/"><BrandMark />Feedback-Karte</Link>
+          <Link className="brand" href="/"><BrandMark />{PRODUCT_NAME}</Link>
           <nav className="nav" aria-label="Hauptmenü">
             <Link href="/login">Anmelden</Link>
           </nav>

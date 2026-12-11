@@ -1,6 +1,6 @@
-# Feedback-Karte
+# Fidara
 
-Anonymes Kundenfeedback per NFC-Karte. Mitarbeiter halten nach dem Termin ihre Karte ans Handy des Kunden, der Kunde bewertet in unter 30 Sekunden. Führungskräfte sehen Stärken, Schwächen und Trainingsbedarf. **Entwicklungs-Tool, kein Kontroll-Tool.**
+Anonymes Kundenfeedback per NFC-Karte. Website: fidara.at. Mitarbeiter halten nach dem Termin ihre Karte ans Handy des Kunden, der Kunde bewertet in unter 30 Sekunden. Führungskräfte sehen Stärken, Schwächen und Trainingsbedarf. **Entwicklungs-Tool, kein Kontroll-Tool.**
 
 ## Was die App kann
 
@@ -44,13 +44,13 @@ supabase/tests       Sicherheitstests der Datenbank
 ## Einrichtung
 
 1. **Supabase**: neues Projekt in Region *Central EU (Frankfurt)*. Migrationen einspielen: `npx supabase link --project-ref <ref>` und `npx supabase db push`.
-   Unter *Authentication → URL Configuration* die Website-Adresse als Site URL eintragen, `https://<domain>/auth/confirm` als Redirect-URL.
+   Unter *Authentication → URL Configuration* die Website-Adresse als Site URL eintragen, `https://fidara.at/auth/confirm` als Redirect-URL.
    Unter *Authentication → Emails* in den Vorlagen den Link auf `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=<typ>&next=<ziel>` umstellen (Registrierung: `type=email&next=/onboarding`, Passwort: `type=recovery&next=/passwort-neu`, Einladung: `type=invite&next=/passwort-neu`). Mindestlänge Passwort: 10. Eigenen SMTP-Versand (EU-Anbieter) einrichten.
    AVV (DPA) mit Supabase abschließen.
 2. **Stripe**: Konto verifizieren, SEPA-Lastschrift und Karte aktivieren, Kundenportal aktivieren. Dann
-   `STRIPE_SECRET_KEY=sk_test_... node scripts/stripe-setup.mjs --url=https://<domain>` ausführen und die ausgegebenen Werte übernehmen. Preise stehen in `lib/pricing.ts` (Pakete bis 1/4/10/15 Mitarbeiter: 79/279/629/769 €, jeder weitere 45 €; Einrichtung 199 € bis 10, 399 € darüber).
+   `STRIPE_SECRET_KEY=sk_test_... node scripts/stripe-setup.mjs --url=https://fidara.at` ausführen und die ausgegebenen Werte übernehmen. Preise stehen in `lib/pricing.ts` (Pakete bis 1/4/10/15 Mitarbeiter: 79/279/629/769 €, jeder weitere 45 €; Einrichtung 199 € bis 10, 399 € darüber).
 3. **Hosting** in der EU: Vercel mit Region Frankfurt (`vercel.json`) oder eigener Server (`output: standalone`, z. B. Hetzner). Umgebungsvariablen aus `.env.example` eintragen.
-4. Pilotkunden ohne Abo freischalten: in Supabase `update organizations set is_pilot = true where name = '...'`.
+4. **Pilotkunden** (kostenlos, ohne Abo): eigene E-Mail in `PLATFORM_ADMIN_EMAILS` eintragen, mit diesem Konto anmelden und unter `/admin` Firma anlegen und Geschäftsführung einladen, oder eine bestehende Firma zum Pilot machen. Andere Nutzer sehen dort nur „nicht gefunden“.
 
 ## Entwicklung
 
@@ -67,4 +67,4 @@ Neue Branche: eine Zeile in `supabase/migrations/..._industry_templates.sql` nac
 ## Vor dem Start offen
 
 - Impressum, AGB, AVV und Datenschutz mit echten Daten füllen und anwaltlich prüfen lassen (Platzhalter sind markiert).
-- Domain festlegen (steht dauerhaft auf den NFC-Karten).
+- Domain fidara.at (gekauft bei GoDaddy) beim Hosting verbinden. Kartenlinks: https://fidara.at/b/<karte>.
